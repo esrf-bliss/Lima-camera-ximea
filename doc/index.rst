@@ -96,27 +96,27 @@ This is a python code example of a simple acquisition:
 .. code-block:: python
 
   import time
-  from Lima import Core, Ximea
+  from lima import core, ximea
 
-  cam = Ximea.Camera(0)
-  hw = Ximea.Interface(cam)
-  ct = Core.CtControl(hw)
+  cam = ximea.Camera(0)
+  hw = ximea.Interface(cam)
+  ct = core.CtControl(hw)
 
   # configure saving
   sav = ct.saving()
-  sav.setSavingMode(Core.CtSaving.AutoFrame)
-  sav.setFormat(Core.CtSaving.EDF)
+  sav.setSavingMode(core.CtSaving.AutoFrame)
+  sav.setFormat(core.CtSaving.EDF)
   sav.setPrefix('test')
-  sav.setOverwritePolicy(Core.CtSaving.Overwrite)
+  sav.setOverwritePolicy(core.CtSaving.Overwrite)
   sav.setDirectory('/tmp')
 
   # set configuration, see documentation for details
-  ct.image().setBin(Core.Bin(2, 2))
+  ct.image().setBin(core.Bin(2, 2))
 
   ct.prepareAcq()
   ct.startAcq()
 
-  while ct.getStatus().AcquisitionStatus != Core.AcqReady:
+  while ct.getStatus().AcquisitionStatus != core.AcqReady:
       time.sleep(0.1)
 
   img = ct.ReadBaseImage(0)
