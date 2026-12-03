@@ -28,9 +28,9 @@
 
 import PyTango
 
-from Lima import Core
-from Lima import Ximea as Xi
-from Lima.Server import AttrHelper
+from lima import core
+from lima import ximea as Xi
+from lima.server import AttrHelper
 
 
 # this is needed by get_control, so needs to be outside class Ximea
@@ -118,7 +118,7 @@ _TempControlMode = {
 
 
 class Ximea(PyTango.LatestDeviceImpl):
-	Core.DEB_CLASS(Core.DebModApplication, 'LimaCCDs')
+	core.DEB_CLASS(core.DebModApplication, 'LimaCCDs')
 
 	# ------------------------------------------------------------------
 	#    Device constructor
@@ -337,7 +337,7 @@ class Ximea(PyTango.LatestDeviceImpl):
 	# ------------------------------------------------------------------
 	#    Device initialization
 	# ------------------------------------------------------------------
-	@Core.DEB_MEMBER_FUNCT
+	@core.DEB_MEMBER_FUNCT
 	def init_device(self):
 		self.set_state(PyTango.DevState.ON)
 		self.get_device_properties(self.get_device_class())
@@ -348,7 +348,7 @@ class Ximea(PyTango.LatestDeviceImpl):
 	#    Description: return a list of authorized values if any
 	#    argout: DevVarStringArray
 	# ------------------------------------------------------------------
-	@Core.DEB_MEMBER_FUNCT
+	@core.DEB_MEMBER_FUNCT
 	def getAttrStringValueList(self, attr_name):
 		# use AttrHelper
 		return AttrHelper.get_attr_string_value_list(self, attr_name)
@@ -1029,8 +1029,8 @@ def get_control(
                     traceback.print_exc()
                     raise e
                 _XimeaInterface = Xi.Interface(_XimeaCam)
-                _XimeaSync = _XimeaInterface.getHwCtrlObj(Core.HwCap.Sync)
-	return Core.CtControl(_XimeaInterface)
+                _XimeaSync = _XimeaInterface.getHwCtrlObj(core.HwCap.Sync)
+	return core.CtControl(_XimeaInterface)
 
 
 def get_tango_specific_class_n_device():

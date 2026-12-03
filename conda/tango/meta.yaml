@@ -24,8 +24,8 @@ requirements:
     - lima-core
   run:
     - python
-    - lima-tango-server
-    - lima-camera-ximea
+    - lima-tango-server >=1.13.0
+    - lima-camera-ximea {{ version }}
 
 about:
   home: https://github.com/esrf-bliss/Lima-camera-ximea
