@@ -22,7 +22,7 @@
 # along with this program; if not, see <http://www.gnu.org/licenses/>.
 ############################################################################
 
-from Lima import Core
+from lima import core
 
-from limaximea import Ximea as _C
+from lima.limaximea import Ximea as _C
 globals().update(_C.__dict__)
